@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: notes-backend
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-change-me-to-a-random-64-char-string}
+      - JWT_ALGORITHM=HS256
+      - JWT_EXPIRATION_MINUTES=1440
+      - DATABASE_URL=sqlite:///./data/notes.db
+      - UPLOAD_DIR=/app/uploads
+      - USE_REDIS=true
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - backend-data:/app/data
+      - backend-uploads:/app/uploads
+    depends_on:
+      - redis
+    networks:
+      - notes-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: notes-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - notes-network
+
+  redis:
+    image: redis:7
+    container_name: notes-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - notes-network
+
+volumes:
+  backend-data:
+  backend-uploads:
+  redis-data:
+
+networks:
+  notes-network:
+    driver: bridge

@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(npm --version)",
+      "Bash(docker --version)",
+      "Bash(docker-compose --version)",
+      "Bash(npm install *)",
+      "Bash(npm view *)",
+      "Bash(timeout 8 python -c \"from app.main import app; print\\('FastAPI app loaded successfully'\\)\")",
+      "Bash(python -c \"from app.main import app; print\\('FastAPI app loaded successfully'\\)\")",
+      "Bash(uvicorn app.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(curl -s http://127.0.0.1:8000/docs -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/auth/register -H 'Content-Type: application/json' -d '{\"username\":\"testuser\",\"email\":\"test@example.com\",\"password\":\"Test1234!\"}')",
+      "Bash(taskkill //F //IM uvicorn.exe)",
+      "Bash(python -c \"import bcrypt; print\\(bcrypt.__version__\\)\")",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/auth/register -H 'Content-Type: application/json' -d '{\"username\":\"testuser\",\"email\":\"test@example.com\",\"password\":\"Test1234\"}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"test@example.com\",\"password\":\"Test1234\"}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/tags -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc4NTcxNTg2fQ.NjD3QHUOk26UoNiyD5nWgiuc9M4mKQK-feukcya_ckM' -d '{\"name\":\"工作\",\"color\":\"#EF4444\"}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/notes -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc4NTcxNTg2fQ.NjD3QHUOk26UoNiyD5nWgiuc9M4mKQK-feukcya_ckM' -d '{\"title\":\"测试笔记\",\"content\":\"# Hello\\\\n\\\\n这是一个**Markdown**测试笔记\",\"tag_ids\":[1]}')",
+      "Bash(curl -s http://127.0.0.1:8000/api/notes -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc4NTcxNTg2fQ.NjD3QHUOk26UoNiyD5nWgiuc9M4mKQK-feukcya_ckM')",
+      "Bash(curl -s 'http://127.0.0.1:8000/api/notes?search=%E6%B5%8B%E8%AF%95' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzc4NTcxNTg2fQ.NjD3QHUOk26UoNiyD5nWgiuc9M4mKQK-feukcya_ckM')",
+      "Bash(npx vue-tsc *)",
+      "Bash(npx vite *)",
+      "Bash(curl -s http://127.0.0.1:5173/ -o /dev/null -w \"Frontend HTTP: %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST http://127.0.0.1:5173/api/auth/register -H 'Content-Type: application/json' -d '{\"username\":\"demo\",\"email\":\"demo@test.com\",\"password\":\"demo1234\"}' -o /dev/null -w 'API Proxy: %{http_code}\\\\n')",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(python -c \"from app.main import app; print\\('OK'\\)\")",
+      "Bash(python *)",
+      "Bash(./node_modules/.bin/vue-tsc --noEmit)"
+    ]
+  }
+}
